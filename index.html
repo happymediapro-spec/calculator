@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Loan Options & Terms Easily | LendersReach</title>
+    <!-- Premium Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- PREMIUM FINTECH BRAND THEME --- */
+        :root {
+            --brand-dark: #072541;
+            --brand-blue: #007bb6;
+            --brand-light-blue: #00a8cc;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --card-shadow: 0 10px 30px rgba(2, 48, 71, 0.06);
+            --border-smooth: 1px solid #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- STICKY NAVIGATION HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: var(--border-smooth);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--brand-blue); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--brand-blue); }
+        .btn-header {
+            background: var(--brand-dark);
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .btn-header:hover { background: var(--brand-blue); }
+
+        /* --- HERO MAIN SECTION --- */
+        .hero {
+            background: linear-gradient(180deg, #eef5f9 0%, #ffffff 100%);
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            letter-spacing: -1px;
+            margin-bottom: 30px;
+        }
+        .hero h1 span { color: var(--brand-blue); }
+
+        /* Loan Categories Tabs Grid */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+        .tab-item {
+            background: #ffffff;
+            border: var(--border-smooth);
+            padding: 16px 24px;
+            border-radius: 12px;
+            min-width: 160px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            transition: all 0.25s ease;
+        }
+        .tab-item.active {
+            background: #005b94;
+            border-color: #005b94;
+            box-shadow: 0 8px 20px rgba(0, 91, 148, 0.2);
+        }
+        .tab-item.active .tab-title { color: #ffffff; }
+        .tab-item.active .tab-icon { filter: brightness(10); }
+        .tab-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+        .tab-title { font-size: 14px; font-weight: 700; color: var(--brand-dark); }
+
+        /* Central Brand Graphic Panel */
+        .premium-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--card-shadow);
+            border: var(--border-smooth);
+            text-align: left;
+            margin-top: 20px;
+        }
+        .engine-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+        .premium-card h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 12px;
+        }
+        .premium-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 28px;
+            max-width: 650px;
+        }
+        .check-list {
+            margin-bottom: 35px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--brand-dark);
+        }
+        .check-item svg {
+            color: var(--brand-blue);
+            width: 18px;
+            height: 18px;
+        }
+        .action-group {
+            display: flex;
+            gap: 16px;
+        }
+        .btn-main {
+            background: var(--brand-dark);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 36px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(7,37,65,0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            background: var(--brand-blue);
+        }
+        .btn-sub {
+            background: #f1f5f9;
+            color: var(--brand-dark);
+            text-decoration: none;
+            padding: 16px 28px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 50px;
+        }
+
+        /* --- STEPS SECTION --- */
+        .section-headline {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin: 70px 0 35px 0;
+            letter-spacing: -0.5px;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .step-node {
+            background: #ffffff;
+            border: var(--border-smooth);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+        .step-tag {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .step-node h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+        .step-node p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- DYNAMIC INTERACTIVE CALCULATOR --- */
+        .calculator-block {
+            background: #ffffff;
+            border-radius: 24px;
+            border: var(--border-smooth);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+        .calc-flex {
+            display: flex;
+        }
+        .calc-left {
+            flex: 1.3;
+            padding: 45px;
+        }
+        .calc-right {
+            flex: 1;
+            background: #06325c;
+            color: #ffffff;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slider-box {
+            margin-bottom: 30px;
+        }
+        .slider-header-flex {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .slider-readout {
+            color: var(--brand-blue);
+            font-size: 18px;
+        }
+        .custom-slider {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            accent-color: var(--brand-blue);
+        }
+        .dropdown-style {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin-top: 8px;
+        }
+        .output-row {
+            margin-bottom: 24px;
+        }
+        .output-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.75;
+            margin-bottom: 4px;
+        }
+        .output-huge {
+            font-size: 38px;
+            font-weight: 800;
+        }
+        .output-sub {
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        .btn-calc-action {
+            background: #0099ff;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: block;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 153, 255, 0.3);
+            transition: background 0.2s;
+        }
+        .btn-calc-action:hover { background: #0088ee; }
+
+        /* --- VERIFIED SUCCESS STORIES --- */
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .review-panel {
+            background: #ffffff;
+            border: var(--border-smooth);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+        .stars-row {
+            color: #f59e0b;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .review-quote {
+            font-size: 15px;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .author-meta {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--brand-dark);
+        }
+        .author-verify {
+            font-size: 12px;
+            color: #22c55e;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* --- EXPANDABLE ACCORDION FAQS --- */
+        .faq-area {
+            max-width: 850px;
+            margin: 0 auto 80px auto;
+        }
+        .accordion-node {
+            background: #ffffff;
+            border: var(--border-smooth);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 20px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+        .accordion-body {
+            padding: 0 20px 20px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            display: none;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+        .plus-minus {
+            font-size: 18px;
+            color: var(--brand-blue);
+            font-weight: 500;
+        }
+
+        /* --- CORPORATE NETWORK FOOTER --- */
+        footer {
+            background: #ffffff;
+            border-top: var(--border-smooth);
+            padding: 50px 0;
+            text-align: center;
+        }
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 15px;
+        }
+        .footer-brand span { color: var(--brand-blue); }
+        footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .disclaimer-text {
+            max-width: 950px;
+            margin: 25px auto 0 auto;
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: justify;
+            line-height: 1.6;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .steps-grid, .calc-flex, .reviews-layout {
+                display: block;
+                width: 100%;
+            }
+            .step-node, .review-panel { margin-bottom: 16px; }
+            .calc-right { margin-top: 0; border-radius: 0 0 24px 24px; }
+            .hero h1 { font-size: 28px; }
+            .premium-card { padding: 25px; }
+            .action-group { flex-direction: column; }
+            .btn-main, .btn-sub { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Lenders<span>Reach</span></div>
+            <nav class="nav-links">
+                <a href="#calculator">Calculator</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faq">FAQ</a>
+                <a href="YOUR_AFFILIATE_LINK" class="btn-header">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Premium Hero & Tabs Panel -->
+    <section class="hero">
+        <div class="container">
+            <h1>Explore Loan Options <span>& Terms Easily</span></h1>
+            
+            <div class="tabs-container">
+                <div class="tab-item active">
+                    <span class="tab-icon">💼</span>
+                    <span class="tab-title">Personal Loan</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">🏠</span>
+                    <span class="tab-title">Home Equity</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">🏦</span>
+                    <span class="tab-title">Home Mortgage</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">💳</span>
+                    <span class="tab-title">Credit Cards</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">🚗</span>
+                    <span class="tab-title">Auto Loan</span>
+                </div>
+            </div>
+
+            <!-- Content Area Cards -->
+            <div class="premium-card">
+                <span class="engine-badge">SECURE USER MATCHING ENGINE</span>
+                <h2>Personal Loans, Made Easy</h2>
+                <p>Get a personal loan up to $50,000 with flexible options that complement your budget. Fast matching with top network lenders.</p>
+                
+                <div class="check-list">
+                    <div class="check-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Flexible terms up to 60 months
+                    </div>
+                    <div class="check-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Loan amounts up to $50,000
+                    </div>
+                    <div class="check-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Choose from highly trusted market lenders
+                    </div>
+                </div>
+
+                <div class="action-group">
+                    <a href="YOUR_AFFILIATE_LINK" class="btn-main">Check Offers Inline ➔</a>
+                    <a href="#calculator" class="btn-sub">View Rates Table</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step Grid Module -->
+    <section class="container">
+        <h3 class="section-headline">Three steps from forms to lender match</h3>
+        <div class="steps-grid">
+            <div class="step-node">
+                <div class="step-tag">Step 1</div>
+                <h4>Simple Application</h4>
+                <p>Fill out our short, secure online request form under 3 minutes.</p>
+            </div>
+            <div class="step-node">
+                <div class="step-tag">Step 2</div>
+                <h4>Review Offers</h4>
+                <p>Get matched with potential market lenders and compare customized terms.</p>
+            </div>
+            <div class="step-node">
+                <div class="step-tag">Step 3</div>
+                <h4>Receive Funding</h4>
+                <p>Review final agreement details and see your funds deposited directly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Calculator Component -->
+    <section id="calculator" class="container">
+        <h3 class="section-headline">Calculate Your Estimated Payments</h3>
+        <div class="calculator-block">
+            <div class="calc-flex">
+                <div class="calc-left">
+                    <div class="slider-box">
+                        <div class="slider-header-flex">
+                            <span>Loan Amount</span>
+                            <span class="slider-readout">$<span id="labelAmt">15,000</span></span>
+                        </div>
+                        <input type="range" id="slideAmt" min="1000" max="50000" step="500" value="15000" class="custom-slider">
+                    </div>
+
+                    <div class="slider-box">
+                        <div class="slider-header-flex">
+                            <span>Repayment Term</span>
+                            <span class="slider-readout"><span id="labelTerm">60</span> Months</span>
+                        </div>
+                        <input type="range" id="slideTerm" min="12" max="72" step="12" value="60" class="custom-slider">
+                    </div>
+
+                    <div class="slider-box">
+                        <label class="slider-header-flex" style="display:block;">Estimated Credit Score</label>
+                        <select id="scoreSelect" class="dropdown-style">
+                            <option value="7.99" selected>Excellent (720+ Score)</option>
+                            <option value="11.50">Good (660-719 Score)</option>
+                            <option value="16.99">Fair (600-659 Score)</option>
+                            <option value="22.99">Poor (Under 600 Score)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="calc-right">
+                    <div class="output-row">
+                        <div class="output-label">Estimated Monthly Payment</div>
+                        <div class="output-huge">$<span id="outEmi">304</span></div>
+                    </div>
+                    <div class="output-row">
+                        <div class="output-label">Estimated APR</div>
+                        <div class="output-sub"><span id="outApr">7.99</onths)) / (Math.pow(1 + montstroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Encrypted, non-impact initial parameters verification protocols.
+                        </li>
+                    </ul>
+                    <a href="#" class="premium-btn">Evaluate Capital Metrics</a>
+                </div>
+            </div>
+
+            <div class="premium-card solar">
+                <div class="card-accent-bar"></div>
+                <div class="card-inner">
+                    <div class="card-meta">
+                        <span class="category-pill">Utility Infrastructure</span>
+                        <span class="geo-tag">United States (National)</span>
+                    </div>
+                    <h3>EcoGrid Residential Solar Analytics</h3>
+                    <p>Analyze localized solar grid compatibility metrics to transition domestic properties toward decentralized energy independence and reduce long-term utility overheads.</p>
+                    <ul class="bullets-list">
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Regional solar generation viability and net-metering grid audits.
+                        </li>
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Federal and State green energy subsidy eligibility verification.
+                        </li>
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Zero-down institutional infrastructure installation availability charts.
+                        </li>
+                    </ul>
+                    <a href="#" class="premium-btn">Initiate Grid Audit</a>
+                </div>
+            </div>
+
+            <div class="premium-card warranty">
+                <div class="card-accent-bar"></div>
+                <div class="card-inner">
+                    <div class="card-meta">
+                        <span class="category-pill">Asset Protection</span>
+                        <span class="geo-tag">United States (National)</span>
+                    </div>
+                    <h3>Fortress Residential Warranty Evaluations</h3>
+                    <p>Mitigate volatile appliance and structural system failure costs. Evaluate comprehensive warranty frameworks shielding primary residential assets from mechanical depreciation.</p>
+                    <ul class="bullets-list">
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Multi-appliance mechanical diagnostic safety nets and coverage structures.
+                        </li>
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            24/7 nationwide verified technician dispatch and fulfillment matrix.
+                        </li>
+                        <li>
+                            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            Tailored budget shields against unexpected home systems failures.
+                        </li>
+                    </ul>
+                    <a href="#" class="premium-btn">Evaluate Asset Protection</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="process-section" id="process">
+        <div class="section-title-area" style="margin-bottom: 4rem;">
+            <h2>Our Operational Methodology</h2>
+            <p>How Apex Portal ensures optimal alignment between market solutions and modern qualified consumers.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-num">01</div>
+                <h4>Strategic Selection</h4>
+                <p>Consumers navigate to our vetted index cards matching their intended domestic or financial optimization parameters.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">02</div>
+                <h4>Secure Handshake</h4>
+                <p>Clicking out initiates an encrypted connection directly routing to the selected organization's secure interface.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">03</div>
+                <h4>Compliant Execution</h4>
+                <p>The provider completes evaluation parameters to execute the requested estimates or consumer reports directly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="compliance-strip">
+        <div class="compliance-container">
+            <div class="comp-item">SSL 256-Bit Data Architecture</div>
+            <div class="comp-item">Independent Vetting Operations</div>
+            <div class="comp-item">TCPA & CAN-SPAM Compliance Ready</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <h3>ApexPortal</h3>
+                <p>Operating premium independent information syndication pipelines across home asset improvement markets and consumer finance structures.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Directories</h4>
+                <ul>
+                    <li><a href="#">Home Infrastructure</a></li>
+                    <li><a href="#">Capital Assessment</a></li>
+                    <li><a href="#">Utility Integration</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quality Controls</h4>
+                <ul>
+                    <li><a href="#">Vetting Processes</a></li>
+                    <li><a href="#">Consumer Transparency</a></li>
+                    <li><a href="#">Security Protocols</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal Channels</h4>
+                <ul>
+                    <li><a href="#">Corporate Privacy Policy</a></li>
+                    <li><a href="#">Terms of Infrastructure Use</a></li>
+                    <li><a href="#">Contact Directory Admin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-legal">
+            Regulatory Notice & General Network Disclaimer: Apex Portal functions exclusively as an independent, commercial advertising index and consumer resource entity. This platform does not issue direct retail quotes, structural engineering assessments, home contracting services, or institutional capital financing. All product names, service profiles, corporate identities, and trademark installations displayed herein remain the absolute intellectual property of their respective trademark holders. Performance data, structural timeline models, and individual interest rate parameters provided on downstream corporate landing channels are strictly contingent upon applicant physical geography, credit underwriting profiles, structural building variables, and independent partner approval protocols. We assume no legal liability for fulfillment processes executing on independent enterprise channels.
+        </div>
+        <div class="copyright">
+            &copy; 2026 Apex Portal Networks (US). Structural Compliance Architecture Maintained Locally.
+        </div>
+    </footer>
+
+</body>
+</html>
